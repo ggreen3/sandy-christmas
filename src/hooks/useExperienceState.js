@@ -10,6 +10,7 @@ export const STAGES = {
   AVATAR: 'avatar',
   FINALE: 'finale',
   GALLERY: 'gallery',
+  MOMENTS: 'moments',
 };
 
 export function useExperienceState() {

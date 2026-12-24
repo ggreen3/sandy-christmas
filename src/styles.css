@@ -261,6 +261,25 @@ button:hover {
   text-align: center;
 }
 
+.moments-card {
+  width: min(980px, calc(100vw - 32px));
+  max-width: 980px;
+  padding: 28px 28px 24px;
+}
+
+.moments-card .subtitle {
+  margin-bottom: 14px;
+}
+
+.moments-iframe {
+  width: 100%;
+  height: min(72vh, 720px);
+  border: 0;
+  border-radius: 16px;
+  background: #0b1024;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
 .snow-burst {
   position: absolute;
   inset: 0;

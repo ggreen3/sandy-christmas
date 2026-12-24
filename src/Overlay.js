@@ -72,7 +72,7 @@ function AvatarCard({ onClose }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="memory-card avatar-card" onClick={(e) => e.stopPropagation()}>
-        <button className="close-btn" onClick={onClose} aria-label="Close">×</button>
+        <button className="close-btn" onClick={onClose} aria-label="Close">?</button>
         <div className="eyebrow">{relationship.recipient}</div>
         <h2>Hi, baby.</h2>
         {avatarDialogue.map((line, i) => <p key={i} className="message">{line}</p>)}
@@ -81,6 +81,26 @@ function AvatarCard({ onClose }) {
     </div>
   );
 }
+
+function MomentsCard({ onClose }) {
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="memory-card moments-card" onClick={(e) => e.stopPropagation()}>
+        <button className="close-btn" onClick={onClose} aria-label="Close">?</button>
+        <div className="eyebrow">Little moments, forever</div>
+        <h2>Our Moments</h2>
+        <p className="subtitle">Three little scenes from us ? drag to look around.</p>
+        <iframe
+          src="/three-moments-3d.html"
+          title="Three moments in 3D"
+          className="moments-iframe"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  );
+}
+
 
 export default function Overlay({ state, onStart }) {
   const { stage, setStage, selectedMemory, discovered, closeOverlay, muted, setMuted } = state;
@@ -115,6 +135,7 @@ export default function Overlay({ state, onStart }) {
       <footer className="footer controls-footer">
         <button onClick={() => setStage(STAGES.LETTER)}>Read your letter</button>
         <button onClick={() => setStage(STAGES.GALLERY)}>Art Gallery</button>
+        <button onClick={() => setStage(STAGES.MOMENTS)}>Our Moments</button>
         <button onClick={() => setStage(STAGES.VILLAGE)}>Back to Village</button>
         <button onClick={() => setMuted(!muted)}>{muted ? 'Sound off' : 'Sound on'}</button>
       </footer>
@@ -122,6 +143,7 @@ export default function Overlay({ state, onStart }) {
       {stage === STAGES.LETTER && <MemoryCard memory={{ id: 'letter' }} onClose={closeOverlay} />}
       {stage === STAGES.SHOP && <ShopCard onClose={closeOverlay} />}
       {stage === STAGES.AVATAR && <AvatarCard onClose={closeOverlay} />}
+      {stage === STAGES.MOMENTS && <MomentsCard onClose={closeOverlay} />}
       {stage === STAGES.FINALE && (
         <div className="modal-backdrop">
           <div className="memory-card finale-card">
