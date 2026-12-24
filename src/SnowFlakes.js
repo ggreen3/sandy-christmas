@@ -55,7 +55,7 @@ export default function SnowFlakes({ count }) {
   return (
     <instancedMesh ref={mesh} args={[null, null, count]}>
       <dodecahedronGeometry args={[0.1, 0]} />
-      <meshStandardMaterial color="#b3b3b3" emissive="grey" emissiveIntensity={2} />
+      <meshStandardMaterial color="#c8c8c8" emissive="grey" emissiveIntensity={0.8} />
     </instancedMesh>
   )
 }

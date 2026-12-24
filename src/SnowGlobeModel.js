@@ -117,7 +117,7 @@ export default function SnowGlobeModel(props) {
           color={'grey'}
           envMapIntensity={2}
         />
-        <SnowFlakes count={2000} />
+        <SnowFlakes count={2500} />
       </mesh>
       <Village
         onSelect={props.onSelect}

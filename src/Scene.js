@@ -1,9 +1,11 @@
 import { Environment, Lightformer, OrbitControls, Stars } from '@react-three/drei'
+import Fireflies from './Fireflies'
 
 export default function SceneSetup({ isMobile, controlsRef, entered }) {
   return (
     <>
-      <color attach='background' args={['#10172d']} />
+      <color attach='background' args={['#0a1428']} />
+      <fog attach='fog' args={['#0a1428', 8, 25]} />
       <ambientLight intensity={0.35} />
       <directionalLight position={[5, 10, 5]} intensity={0.6} color="#9fb8ff" />
       <Stars radius={80} depth={40} count={2500} factor={3} saturation={0} fade speed={0.6} />
@@ -43,6 +45,7 @@ export default function SceneSetup({ isMobile, controlsRef, entered }) {
           />
         </group>
       </Environment>
+      <Fireflies />
     </>
   )
 }

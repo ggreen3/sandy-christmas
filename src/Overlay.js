@@ -106,6 +106,7 @@ export default function Overlay({ state, onStart }) {
 
   return (
     <>
+      <div key={stage} className="stage-transition" />
       {stage === STAGES.ENTERING && <div className="snow-burst" />}
       <header className="small-header">
         <span>{relationship.title}</span>

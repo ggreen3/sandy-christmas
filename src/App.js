@@ -65,6 +65,13 @@ export default function App() {
             autoplay={state.audioReady}
             key={state.audioReady}
           />
+          <PositionalAudio
+            loop
+            url='/music.mp3'
+            distance={0.5}
+            autoplay={state.audioReady}
+            key="ambient"
+          />
           <PostProcessingEffects />
         </Suspense>
       </Canvas>

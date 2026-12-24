@@ -1,5 +1,6 @@
-import { useRef } from 'react';
-import { Box, Html } from '@react-three/drei';
+import { Box, Html, Stars, SpotLight } from '@react-three/drei';
+import Fireflies from '../Fireflies';
+import Breath from '../Breath';
 
 export default function GalleryRoom({ controlsRef }) {
   return (
@@ -13,12 +14,20 @@ export default function GalleryRoom({ controlsRef }) {
         receiveShadow
       />
       {/* Central platform for Sandy avatar */}
-      <Box
-        args={['4', '4', '0.5']}
-        color='#444'
-        position={[0, 0, 0]}
-        receiveShadow
-      />
+      <Breath>
+        <Box
+          args={['4', '4', '0.5']}
+          color='#444'
+          position={[0, 0, 0]}
+          receiveShadow
+        />
+      </Breath>
+      {/* Floating particles */}
+      <Fireflies />
+      {/* Starfield backdrop */}
+      <Stars radius={20} depth={10} count={1000} factor={3} saturation={0} fade />
+      {/* Spotlight above platform */}
+      <SpotLight position={[0, 5, 0]} angle={Math.PI / 4} penumbra={1} intensity={30} color="#ffd89b" />
       {/* Instruction text (HTML overlay inside Canvas) */}
       <Html
         style={{

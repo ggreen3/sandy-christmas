@@ -4,6 +4,7 @@ import { Text, Billboard } from '@react-three/drei';
 import * as THREE from 'three';
 import { memories, relationship, storeInfo } from '../data/content';
 import { STAGES } from '../hooks/useExperienceState';
+import Breath from '../Breath';
 
 const SNOW = '#f5f1ed';
 const WARM = '#ffd89b';
@@ -38,6 +39,7 @@ function MemoryTree({ onSelect }) {
   }, [items]);
 
   return (
+    <Breath>
     <group position={[-3.6, 0, -1.6]}>
       <mesh position={[0, 2.4, 0]} castShadow>
         <coneGeometry args={[2.7, 5.2, 10]} />
@@ -84,12 +86,14 @@ function MemoryTree({ onSelect }) {
         </group>
       ))}
     </group>
+    </Breath>
   );
 }
 
 function Cottage({ onSelect }) {
   const memory = memories.find((m) => m.id === 'future-home');
   return (
+    <Breath>
     <group position={[3.6, 0, -2.2]}>
       <mesh position={[0, 1.3, 0]} castShadow>
         <boxGeometry args={[3.4, 2.6, 2.8]} />
@@ -132,12 +136,14 @@ function Cottage({ onSelect }) {
       </mesh>
       <pointLight position={[0, 1.6, 2.2]} color={WARM} intensity={0.9} distance={9} />
     </group>
+    </Breath>
   );
 }
 
 function SwansPond({ onSelect }) {
   const swans = memories.filter((m) => m.landmark === 'pond');
   return (
+    <Breath>
     <group position={[0, 0, 3.4]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.08, 0]}>
         <circleGeometry args={[2.5, 32]} />
@@ -183,11 +189,13 @@ function SwansPond({ onSelect }) {
         </group>
       ))}
     </group>
+    </Breath>
   );
 }
 
 function Mailbox({ onSelect }) {
   return (
+    <Breath>
     <group
       position={[-1.2, 0, 4.4]}
       onClick={(e) => {
@@ -216,11 +224,13 @@ function Mailbox({ onSelect }) {
       </mesh>
       <GlowDot position={[0, 2.3, 0]} color={GOLD} size={0.1} />
     </group>
+    </Breath>
   );
 }
 
 function ChristmasShop({ onStage }) {
   return (
+    <Breath>
     <group
       position={[4.4, 0, 3.0]}
       onClick={(e) => {
@@ -254,6 +264,7 @@ function ChristmasShop({ onStage }) {
         </Text>
       </Billboard>
     </group>
+    </Breath>
   );
 }
 
@@ -268,6 +279,7 @@ function Constellation({ onSelect }) {
   }, []);
 
   return (
+    <Breath>
     <group
       onClick={(e) => {
         e.stopPropagation();
@@ -291,6 +303,7 @@ function Constellation({ onSelect }) {
         <GlowDot key={i} position={p} color={GOLD} size={0.13} />
       ))}
     </group>
+    </Breath>
   );
 }
 
@@ -304,6 +317,7 @@ function SandyFigure({ onStage }) {
   });
 
   return (
+    <Breath>
     <group
       ref={group}
       position={[0.6, 0, 1.4]}
@@ -338,6 +352,7 @@ function SandyFigure({ onStage }) {
       </Billboard>
       <pointLight position={[0, 1.8, 0.8]} color={ROSE} intensity={0.5} distance={5} />
     </group>
+    </Breath>
   );
 }
 
