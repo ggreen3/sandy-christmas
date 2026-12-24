@@ -1,0 +1,294 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #10172d;
+  color: #f5f1ed;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.eyebrow {
+  font-family: Inter, Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #d9b66f;
+  margin-bottom: 10px;
+}
+
+.intro-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 3vh 5vw 3vh;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, transparent 30%, rgba(8, 12, 28, 0.55) 100%);
+}
+
+.merry-title {
+  width: min(32vw, 300px);
+  height: auto;
+  filter: drop-shadow(0 0 24px rgba(255, 216, 155, 0.35));
+}
+
+.intro-message {
+  text-align: center;
+  margin-top: auto;
+  margin-bottom: 2vh;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 14px rgba(8, 12, 28, 0.95);
+}
+
+.intro-message h1 {
+  font-family: 'Great Vibes', 'Dancing Script', cursive;
+  font-size: clamp(30px, 4.2vw, 56px);
+  font-weight: 400;
+  margin: 2px 0;
+  color: #fff8ef;
+  text-shadow: 0 2px 30px rgba(255, 216, 155, 0.5);
+}
+
+.intro-message p:last-of-type {
+  margin: 2px 0 10px;
+  font-size: 16px;
+  color: #e9d9c8;
+  font-style: italic;
+}
+
+.intro-message button {
+  pointer-events: auto;
+}
+
+.footer {
+  position: absolute;
+  bottom: 2.5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: 100%;
+  pointer-events: auto;
+  z-index: 3;
+}
+
+button {
+  margin: 10px 6px;
+  padding: 16px 34px;
+  border-radius: 50px;
+  border: 1px solid rgba(217, 182, 111, 0.6);
+  background: rgba(255, 248, 239, 0.94);
+  color: #10172d;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.6s ease;
+}
+
+button:hover {
+  background: #d9b66f;
+  color: #10172d;
+  padding: 16px 44px;
+}
+
+.credit {
+  margin-top: 16px;
+  font-size: 12px;
+  color: rgba(245, 241, 237, 0.65);
+  font-family: Inter, Arial, sans-serif;
+}
+
+.small-header {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 32px;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 239, 0.85);
+  pointer-events: none;
+}
+
+.counter {
+  color: #d9b66f;
+}
+
+.controls-footer {
+  z-index: 5;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 12, 28, 0.72);
+  backdrop-filter: blur(8px);
+  z-index: 20;
+  padding: 20px;
+  animation: fadeIn 0.4s ease;
+}
+
+.memory-card {
+  position: relative;
+  width: min(92vw, 560px);
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: 38px 40px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #fbf6ee 0%, #f3e6d8 100%);
+  color: #2a2230;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(217, 182, 111, 0.5);
+  animation: rise 0.5s ease;
+}
+
+.memory-card h2 {
+  font-family: 'Dancing Script', 'Great Vibes', cursive;
+  font-size: 40px;
+  font-weight: 400;
+  margin: 0 0 8px;
+  color: #9f334b;
+}
+
+.memory-card .subtitle {
+  font-style: italic;
+  color: #7a5a52;
+  margin: 0 0 18px;
+}
+
+.memory-card .message {
+  font-size: 20px;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+
+.memory-photo {
+  width: 100%;
+  max-height: 42vh;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  margin: 0;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: #9f334b;
+  font-size: 28px;
+  font-weight: 300;
+}
+
+.close-btn:hover {
+  background: transparent;
+  padding: 6px 12px;
+  color: #2a2230;
+}
+
+.letter-content p {
+  font-size: 18px;
+  line-height: 1.75;
+  margin: 14px 0;
+}
+
+.letter-content .closing {
+  font-family: 'Dancing Script', cursive;
+  font-size: 28px;
+  color: #9f334b;
+  margin-top: 26px;
+}
+
+.letter-content .signature {
+  font-style: italic;
+  color: #7a5a52;
+}
+
+.instructions {
+  padding-left: 20px;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.primary-link {
+  display: inline-block;
+  margin: 16px 8px 8px 0;
+  padding: 14px 28px;
+  border-radius: 50px;
+  background: #9f334b;
+  color: #fff8ef;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid rgba(159, 51, 75, 0.5);
+  color: #9f334b;
+}
+
+.finale-card {
+  text-align: center;
+}
+
+.snow-burst {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #ffffff 0%, #dbe9ff 60%, #10172d 100%);
+  animation: burst 1.9s ease-in-out forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes burst {
+  0% { opacity: 0; transform: scale(1.2); }
+  35% { opacity: 0.92; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+@media only screen and (max-width: 600px) {
+  .memory-card { padding: 28px 24px; }
+  .memory-card h2 { font-size: 32px; }
+  .small-header { padding: 0 16px; font-size: 10px; }
+  .merry-title { width: 72vw; }
+  button { padding: 14px 24px; font-size: 12px; }
+}
