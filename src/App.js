@@ -1,10 +1,11 @@
-import { Canvas } from '@react-three/fiber'
+﻿import { Canvas } from '@react-three/fiber'
 import { Loader, PositionalAudio } from '@react-three/drei'
 import { useState, Suspense, useRef, useCallback, useEffect } from 'react'
 import PostProcessingEffects from './PostProcessingEffects'
 import SnowGlobeModel from './SnowGlobeModel'
 import Overlay from './Overlay'
 import SceneSetup from './Scene'
+
 import CameraDirector from './experience/CameraDirector'
 import { useExperienceState, STAGES } from './hooks/useExperienceState'
 import { relationship } from './data/content'
@@ -34,7 +35,7 @@ export default function App() {
   }, [state])
 
   useEffect(() => {
-    document.title = `${relationship.title} — For ${relationship.recipient}`
+    document.title = `${relationship.title} â€” For ${relationship.recipient}`
   }, [])
 
   return (
@@ -46,7 +47,7 @@ export default function App() {
         dpr={isMobile ? 1 : 1.5}
       >
         <Suspense fallback={null}>
-          <SceneSetup isMobile={isMobile} controlsRef={controlsRef} entered={entered} />
+          <SceneSetup isMobile={isMobile} controlsRef={controlsRef} entered={entered} stage={state.stage} />
           <CameraDirector stage={state.stage} controlsRef={controlsRef} onEntered={onEntered} />
           <SnowGlobeModel
             isMobile={isMobile}
@@ -80,3 +81,9 @@ export default function App() {
     </>
   )
 }
+
+
+
+
+
+
